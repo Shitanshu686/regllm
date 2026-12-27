@@ -151,7 +151,6 @@ class NzLegislationAdapter:
         self._api_key = key.strip()
         self.date = date
         self.client = client or HttpClient(min_interval=MIN_INTERVAL)
-        self.client.min_interval = max(self.client.min_interval, MIN_INTERVAL)
         self.clock = clock
 
     def _headers(self, accept: str) -> dict[str, str]:

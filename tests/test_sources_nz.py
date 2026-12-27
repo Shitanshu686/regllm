@@ -93,7 +93,8 @@ def test_waf_challenge_stops_immediately_without_retry():
     assert len(fetch.calls) == 1
 
 
-def test_backoff_on_429_respects_retry_after():
+def test_backoff_on_429_respects_retry_after(caplog):
+    caplog.set_level(logging.DEBUG)
     routes = _routes()
     routes[f"{API}/v0/works/act-2013-069"] = [
         HttpResponse(429, b"too many requests", {"Retry-After": "3"}, ""),
@@ -110,3 +111,4 @@ def test_backoff_on_429_respects_retry_after():
     provs = list(adapter.provisions())
     assert len(provs) == 1
     assert 3.0 in timer.sleeps
+    assert FAKE_KEY not in caplog.text
