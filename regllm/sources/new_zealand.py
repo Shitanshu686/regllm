@@ -104,7 +104,9 @@ def parse_nz_xml(
     return provs
 
 
-def _pick_version(versions: list[dict[str, Any]], as_of: str | None, work_id: str) -> dict[str, Any]:
+def _pick_version(
+    versions: list[dict[str, Any]], as_of: str | None, work_id: str
+) -> dict[str, Any]:
     if not versions:
         raise SourceError(f"{work_id}: PCO API returned no versions")
     if as_of is None:
